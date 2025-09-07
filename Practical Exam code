@@ -1,0 +1,129 @@
+public class ArrayLinkedListSimulation {
+    private int[] data;
+    private int size;
+
+    // Constructor to initialize the array
+    public ArrayLinkedListSimulation() {
+        data = new int[5]; // initial capacity
+        size = 0;
+    }
+
+    /**
+     * Adds a new element at the end of the array.
+     * Expands the array if full.
+     */
+    public void add(int value) {
+        if (size == data.length) {
+            // Expand the array
+            int[] newData = new int[data.length * 2];
+            for (int i = 0; i < data.length; i++) {
+                newData[i] = data[i];
+            }
+            data = newData;
+        }
+        data[size] = value;
+        size++;
+    }
+
+    /**
+     * Removes and returns the first element of the array (like dequeue).
+     * Shifts elements to the left.
+     * Returns -1 if the array is empty.
+     */
+    public int poll() {
+        if (size == 0) {
+            return -1;
+        }
+        int first = data[0];
+        for (int i = 1; i < size; i++) {
+            data[i - 1] = data[i];
+        }
+        size--;
+        return first;
+    }
+
+    /**
+     * Returns the first element without removing it.
+     * Returns -1 if the array is empty.
+     */
+    public int peek() {
+        if (size == 0) {
+            return -1;
+        }
+        return data[0];
+    }
+
+    /**
+     * Removes and returns the last element (like stack pop).
+     * Returns -1 if the array is empty.
+     */
+    public int pop() {
+        if (size == 0) {
+            return -1;
+        }
+        int last = data[size - 1];
+        size--;
+        return last;
+    }
+
+    /**
+     * Displays the current contents of the array.
+     */
+    public void printArray() {
+        System.out.print("Current Array: ");
+        for (int i = 0; i < size; i++) {
+            System.out.print(data[i] + " ");
+        }
+        System.out.println();
+    }
+
+    // Main method to test the functionality
+    public static void main(String[] args) {
+        ArrayLinkedListSimulation list = new ArrayLinkedListSimulation();
+
+        // Test add
+        System.out.println("Adding elements:");
+        list.add(10);
+        list.add(20);
+        list.add(30);
+        list.add(40);
+        list.add(50);
+        list.printArray();
+
+        // Adding more to test dynamic resizing
+        list.add(60);
+        list.printArray();
+
+        // Test peek
+        System.out.println("Peek: " + list.peek());
+
+        // Test poll
+        System.out.println("Poll: " + list.poll());
+        list.printArray();
+
+        System.out.println("Poll: " + list.poll());
+        list.printArray();
+
+        // Test pop
+        System.out.println("Pop: " + list.pop());
+        list.printArray();
+
+        System.out.println("Pop: " + list.pop());
+        list.printArray();
+
+        // Final peek
+        System.out.println("Final Peek: " + list.peek());
+
+        // Test pop and poll on almost empty
+        System.out.println("Pop: " + list.pop());
+        list.printArray();
+
+        System.out.println("Poll: " + list.poll());
+        list.printArray();
+
+        // Test empty behavior
+        System.out.println("Pop (empty): " + list.pop());
+        System.out.println("Poll (empty): " + list.poll());
+        System.out.println("Peek (empty): " + list.peek());
+    }
+}
